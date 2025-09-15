@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <h2 class="login-head">Food Mart</h2>
+        <form id="login-form" onsubmit="login(event)">
+            <div class="input-group">
+                <label for="username" style="color: white">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="options">
+                <a href="#" onclick="showForgotPasswordForm()">Forgot Password?</a>
+                <a href="#" onclick="showCreateAccountForm()">Create an Account</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="create-account-container" id="create-account-container" style="display: none;">
+        <h2>Create Account</h2>
+        <form id="create-account-form" onsubmit="createAccount(event)">
+            <div class="input-group">
+                <label for="new-username" style="color: white">Username</label>
+                <input type="text" id="new-username" name="new-username" placeholder="Enter a username" required>
+            </div>
+            <div class="input-group">
+                <label for="new-password" style="color: white">Password</label>
+                <input type="password" id="new-password" name="new-password" placeholder="Create a password" required>
+            </div>
+            <div class="input-group">
+                <label for="email" style="color: white">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <button type="submit" class="btn" style="color: white">Create Account</button>
+            <button type="button" class="btn-secondary" onclick="hideCreateAccountForm()">Cancel</button>
+        </form>
+    </div>
+
+    <div class="forgot-password-container" id="forgot-password-container" style="display: none;">
+        <h2>Forgot Password</h2>
+        <form id="forgot-password-form" onsubmit="sendVerification(event)">
+            <div class="input-group">
+                <label for="forgot-username" style="color: white">Username</label>
+                <input type="text" id="forgot-username" name="forgot-username" placeholder="Enter your username" required>
+            </div>
+            <div class="input-group">
+                <label for="contact" style="color: white">Email or Phone Number</label>
+                <input type="text" id="contact" name="contact" placeholder="Enter your email or phone number" required>
+            </div>
+            <button type="submit" class="btn">Send Verification</button>
+            <button type="button" class="btn-secondary" onclick="hideForgotPasswordForm()">Cancel</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
